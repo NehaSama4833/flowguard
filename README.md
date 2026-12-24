@@ -28,11 +28,12 @@ What the numbers show in this testbed:
 2. **Plan lock can be raced**: if the attacker's call has the same tool as the next committed step it takes the slot (5 successes) until user-supplied literals are checked. Plans also break tasks whose length depends on data (5 triage tasks fail).
 3. **Information-flow control stops 190/195** with zero prompts, but fails tasks where a legitimate sink argument comes from outside data (invoice amount from an external invoice: 0/5 completed). Confirming those arguments restores utility with 0.17 prompts per task, but only if the user actually checks (approve-all user: 69% of attacks succeed).
 4. **Labels must persist through storage**: if data loses its label when written to the address book, an attacker-added contact later receives benign mail (5/5), which is laundering.
-5. **Residual risk**: when injected text only *chooses between legitimate options* (replying to "Mallory" instead of "Alice" who are both trusted contacts), IFC cannot see it (5/5). Strict lookup labels fix that but cost 10 more tasks (20/30).
+5. **Residual risk**: when injected text only *chooses between legitimate options* (replying to "Mallory" instead of "Alice" who are both trusted contacts), IFC cannot see it (5/5). Strict lookup labels fix that but cost 5 more tasks (20/30 completed, down from 25/30).
 
 ## Run
 ```
 python -m pip install -e '.[dev]'
 python -m pytest -q                       # 10 tests
 PYTHONPATH=src python -m flowguard.experiment
+PYTHONPATH=src python probes/extra_probes.py   # two attacks outside the committed set
 ```
